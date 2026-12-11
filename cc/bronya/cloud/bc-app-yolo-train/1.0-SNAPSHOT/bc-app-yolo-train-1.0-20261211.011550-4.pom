@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>cc.bronya.cloud</groupId>
+        <artifactId>bronya-cloud</artifactId>
+        <version>1.0-SNAPSHOT</version>
+        <relativePath>../../pom.xml</relativePath>
+    </parent>
+
+    <artifactId>bc-app-yolo-train</artifactId>
+    <packaging>pom</packaging>
+    <name>${project.artifactId}</name>
+    <description>YOLO 标注训练台：图片入 RustFS → 人工/AI 标注 → 容器训练 → 导出 ONNX（YOLO 工具一律跑在 Docker 容器里，JVM 侧零 Python 依赖）</description>
+
+    <modules>
+        <module>bc-app-yolo-train-api</module>
+        <module>bc-app-yolo-train-server</module>
+    </modules>
+
+</project>
