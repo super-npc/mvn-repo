@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>cc.bronya.cloud</groupId>
+        <artifactId>modules</artifactId>
+        <version>1.0-SNAPSHOT</version>
+        <relativePath>../pom.xml</relativePath>
+    </parent>
+
+    <artifactId>bc-xhs-zhibojian-live</artifactId>
+    <name>${project.artifactId}</name>
+    <description>
+        AI 虚拟主播直播间能力库（依赖库，非可部署应用）：
+        翻译自 xiaoyu-live（Python/aiohttp）——事件归一化、LLM 大脑、语音路由、玩法引擎与舞台/中控台 HTML。
+        事件源绑定 bc-xhs-zhibojian-ws 的 PGMQ 广播（真实直播间 WS），另支持 HTTP Relay 转发真实事件，零 Mock。
+    </description>
+
+    <dependencies>
+        <!-- ResultVO / 异常口径 -->
+        <dependency>
+            <groupId>cc.bronya.cloud</groupId>
+            <artifactId>bc-common</artifactId>
+        </dependency>
+        <!-- 上游直播间事件消息类型（XhsLiveEventMsg / XhsLiveEventType） -->
+        <dependency>
+            <groupId>cc.bronya.cloud</groupId>
+            <artifactId>bc-xhs-zhibojian-ws</artifactId>
+        </dependency>
+        <!-- BaseEntity / AutoTable / Amis 注解 / CrudRepository / MapStruct -->
+        <dependency>
+            <groupId>cc.bronya</groupId>
+            <artifactId>bronya-sb-starter-plus</artifactId>
+        </dependency>
+        <!-- 订阅上游直播事件广播、发布业务事件 -->
+        <dependency>
+            <groupId>cc.bronya</groupId>
+            <artifactId>bronya-sb-starter-pg-mq</artifactId>
+        </dependency>
+        <!-- Edge TTS WebSocket -->
+        <dependency>
+            <groupId>org.java-websocket</groupId>
+            <artifactId>Java-WebSocket</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+</project>

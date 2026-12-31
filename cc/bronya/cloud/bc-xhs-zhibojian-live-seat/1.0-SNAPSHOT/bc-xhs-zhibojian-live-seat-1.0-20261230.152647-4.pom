@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>cc.bronya.cloud</groupId>
+        <artifactId>modules</artifactId>
+        <version>1.0-SNAPSHOT</version>
+        <relativePath>../pom.xml</relativePath>
+    </parent>
+
+    <artifactId>bc-xhs-zhibojian-live-seat</artifactId>
+    <name>${project.artifactId}</name>
+    <description>
+        评论区入座座位能力库（依赖库，非可部署应用）：42 席座位表 + 50 只猫/狗形象枚举 +
+        PGMQ 排队/释放/到期队列 + SSE 实时推送；数据源绑定 bc-xhs-zhibojian-ws 广播（真实直播间 WS），
+        宿主 bc-app-basic 引入依赖即自动获得 /xhs-zhibojian-live-seat/seat.html 与 /admin/xhs-zhibojian-live-seat 控制台。
+    </description>
+
+    <dependencies>
+        <!-- ResultVO / 异常口径 -->
+        <dependency>
+            <groupId>cc.bronya.cloud</groupId>
+            <artifactId>bc-common</artifactId>
+        </dependency>
+        <!-- 上游直播间事件消息类型（XhsLiveEventMsg / XhsLiveEventType，唯一数据源） -->
+        <dependency>
+            <groupId>cc.bronya.cloud</groupId>
+            <artifactId>bc-xhs-zhibojian-ws</artifactId>
+        </dependency>
+        <!-- BaseEntity / AutoTable / Amis 注解 / CrudRepository / MapStruct -->
+        <dependency>
+            <groupId>cc.bronya</groupId>
+            <artifactId>bronya-sb-starter-plus</artifactId>
+        </dependency>
+        <!-- 收 ws 广播 + 本模块自有 PGMQ 队列（PgMqService / 广播+集群监听） -->
+        <dependency>
+            <groupId>cc.bronya</groupId>
+            <artifactId>bronya-sb-starter-pg-mq</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+</project>

@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>cc.bronya.cloud</groupId>
+        <artifactId>modules</artifactId>
+        <version>1.0-SNAPSHOT</version>
+        <relativePath>../pom.xml</relativePath>
+    </parent>
+
+    <artifactId>bc-xhs-zhibojian-ws</artifactId>
+    <name>${project.artifactId}</name>
+    <description>
+        小红书直播间 WebSocket 能力库（RWP 协议，依赖库，非可部署应用）：
+        翻译自 Spider_XHS（apis/xhs_live.py）——直播间连接（握手/注册/进房）、
+        弹幕与私信收发（protobuf IM + room JSON 双通道）、RWP 帧编解码、
+        直播间 HTTP API（房间信息/进房/心跳上报/发弹幕）。
+
+        两条硬原则：
+        ① 只封协议，不做业务：不碰选品、不改写文案、不落库，出参是上游原文或极薄的结果对象；
+        ② 一个账号一个会话：Cookie / RWP token / 设备指纹由调用方以 XhsLiveAuthContext 注入，
+           库内不读任何业务配置，同一进程里挂多少个号都不会串。
+
+        边界说明：Python 侧的 X-s/X-S-Common 签名算法实现于 JS bundle（xhs_core/js），
+        不在本库翻译范围；HTTP 层签名经 XhsLiveSigner 接口由宿主注入，未注入即显式失败。
+    </description>
+
+    <dependencies>
+        <!-- ServiceException / CoreErrorCode：协议失败统一抛异常 -->
+        <dependency>
+            <groupId>cc.bronya.cloud</groupId>
+            <artifactId>bc-common</artifactId>
+        </dependency>
+        <!-- 紧凑 JSON / JsonParser（帧与 payload 序列化，字段序即线上序） -->
+        <dependency>
+            <groupId>com.google.code.gson</groupId>
+            <artifactId>gson</artifactId>
+        </dependency>
+        <!-- WebSocket 客户端（RWP wss 连接；版本由 bronya-parent dependencyManagement 管） -->
+        <dependency>
+            <groupId>org.java-websocket</groupId>
+            <artifactId>Java-WebSocket</artifactId>
+        </dependency>
+        <!-- @Configuration / @ConfigurationProperties / 自动装配注册 -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-autoconfigure</artifactId>
+        </dependency>
+        <!-- 直播事件队列（pgmq，Postgres 扩展）：WS 事件经 PgMqSender 广播投递、@PgMqBroadcastingListener 订阅消费；
+             宿主 app 已显式引入该 starter，本模块补编译期依赖以提供 mq 能力。 -->
+        <dependency>
+            <groupId>cc.bronya</groupId>
+            <artifactId>bronya-sb-starter-pg-mq</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+</project>

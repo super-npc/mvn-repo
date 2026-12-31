@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>cc.bronya</groupId>
+        <artifactId>bronya-starter</artifactId>
+        <version>1.2.0-SNAPSHOT</version>
+        <relativePath>../../../pom.xml</relativePath>
+    </parent>
+
+    <artifactId>bronya-sb-starter-ai-face-vector</artifactId>
+    <name>${project.artifactId}</name>
+    <description>人脸 1:N 检索：SFace 128d 特征入 pgvector，按余弦相似度召回 Top-K（建表 / 建索引自动完成）</description>
+
+    <dependencies>
+        <!-- 特征提取链路（YuNet 检测 + 人脸对齐 + SFace 128d）；同时带来 OpenCV / ONNX Runtime -->
+        <dependency>
+            <groupId>cc.bronya</groupId>
+            <artifactId>bronya-sb-starter-ai-face</artifactId>
+        </dependency>
+        <!-- 向量表与向量索引：PgVectorService 负责建索引 / 维护，PgVectorMetric 负责算子与语义分 -->
+        <dependency>
+            <groupId>cc.bronya</groupId>
+            <artifactId>bronya-sb-starter-pg-vector</artifactId>
+        </dependency>
+        <!-- 人脸图落 rustfs：SysFileBizService 负责上传 + 按内容 MD5 去重，sys_file 记对象位置 -->
+        <dependency>
+            <groupId>cc.bronya</groupId>
+            <artifactId>bronya-sb-starter-media</artifactId>
+        </dependency>
+        <!-- 建档前把人脸图背景抠掉（PP-HumanSeg alpha）：只影响上传的人脸图，不影响向量 -->
+        <dependency>
+            <groupId>cc.bronya</groupId>
+            <artifactId>bronya-sb-starter-ai-humanseg</artifactId>
+        </dependency>
+        <!-- DataSource / MyBatis-Plus / 后台基座（顶栏入口）由 pg-vector 传递，这里不再重复声明 -->
+
+        <dependency>
+            <groupId>org.assertj</groupId>
+            <artifactId>assertj-core</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+</project>
